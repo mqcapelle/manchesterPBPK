@@ -28,6 +28,18 @@ giving a direct picture of pharmacokinetic variability driven by body size alone
 Blue: weighted mean ± 1 SD. Arrows mark the peak concentration for the
 50 kg and 100 kg simulated subjects.*
 
+### AUC vs body weight
+
+<img src="output/figures/AUC_by_weight.png" width="50%">
+
+
+*Left: AUC decreases monotonically with body weight (35–120 kg), reflecting
+the allometric scaling of distribution and clearance — heavier subjects
+distribute the drug across a larger physiological volume.
+Right: the resulting AUC distribution across the simulated population is
+narrow (~18–23 mg·hr/L), indicating that body weight alone drives moderate
+but bounded variability in total exposure.*
+
 ---
 
 ## Project structure

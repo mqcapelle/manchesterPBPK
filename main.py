@@ -18,6 +18,7 @@ from population_sweep import (
     aggregate_results,
     weighted_stats,
     plot_population_exposure,
+    plot_population_AUC,
 )
 
 # ---------------------------------------------------------------------------
@@ -57,3 +58,10 @@ fig = plot_population_exposure(
 
 fig.savefig(SIM_DIR / "plasma_conc_by_weight.pdf", dpi=300)
 fig.savefig(SIM_DIR / "plasma_conc_by_weight.png", dpi=300)
+
+fig = plot_population_AUC(
+    individual_df    = all_data,
+    weights          = WEIGHTS,
+)
+fig.savefig(SIM_DIR / "AUC_by_weight.pdf", dpi=300)
+fig.savefig(SIM_DIR / "AUC_by_weight.png", dpi=300)

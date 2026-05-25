@@ -144,7 +144,6 @@ def weighted_stats(
 # ---------------------------------------------------------------------------
 # Plotting
 # ---------------------------------------------------------------------------
-
 def plot_population_exposure(
     individual_df: pd.DataFrame,
     stats_df: pd.DataFrame,
@@ -251,3 +250,49 @@ def plot_population_exposure(
 
     fig.tight_layout()
     return fig
+
+
+def plot_population_AUC(
+    individual_df: pd.DataFrame,
+    weights: np.ndarray,
+):
+    # Compute AUC for each individual
+    aucs = []
+    for weight, group in individual_df.groupby("weight"):
+        t = group["time"].to_numpy()
+        c = group["plasma_conc"].to_numpy()
+        auc = np.cumsum(np.diff(t) * (c[:-1] + c[1:]) / 2)[-1]
+        aucs.append({"weight": weight, "auc": auc})
+    auc_df = pd.DataFrame(aucs)
+
+    fig, axs = plt.subplots(1, 2, figsize=(4, 2), sharey=True)
+    ax = axs[0]
+    sns.scatterplot(data=auc_df, x="weight", y="auc", ax=ax)
+    ax.set_xlabel("Body weight (kg)")
+    ax.set_ylabel("AUC (mg·hr/L)")
+    ax.set_xlim(30, 130)    
+    ax.set_xticks(np.arange(30, 121, 30))
+    ax.set_yticks(np.arange(0, 25.1, 5))
+
+    ax = axs[1]
+    sns.histplot(
+        data=auc_df, y="auc", bins=np.linspace(0, 25, 26),
+        ax=ax)
+    ax.set_xlabel("Count")
+    ax.set_ylabel("")
+    ax.spines["bottom"].set_position(("outward", 5))
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    # Set ytick width to zero to hide them without affecting the gridlines
+    ax.tick_params(axis="y", width=0)
+
+    for ax in axs:
+        ax.set_ybound(0, 25)
+        ax.spines["left"].set_position(("outward", 5))
+        ax.spines["bottom"].set_position(("outward", 5))
+        ax.spines[["top", "right"]].set_visible(False)
+
+    fig.tight_layout()
+    return fig
+
+
+
