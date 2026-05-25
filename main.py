@@ -24,7 +24,7 @@ from population_sweep import (
 # Paths
 # ---------------------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).parent
-SIM_DIR      = PROJECT_ROOT / "output" / "sim4"
+SIM_DIR      = PROJECT_ROOT / "output" / "sim"
 
 # ---------------------------------------------------------------------------
 # Population weight distribution
@@ -55,6 +55,5 @@ fig = plot_population_exposure(
     annotate_weights = [50, 100],
 )
 
-out_path = SIM_DIR / "plasma_conc_by_weight.pdf"
-fig.savefig(out_path, dpi=300)
-print(f"Figure saved to {out_path}")
+fig.savefig(SIM_DIR / "plasma_conc_by_weight.pdf", dpi=300)
+fig.savefig(SIM_DIR / "plasma_conc_by_weight.png", dpi=300)
