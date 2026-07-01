@@ -133,6 +133,12 @@ param.PBPK$organ_bf <- param.PBPK$organ_bf * (weight / ref_weight)^0.75
 param.PBPK$ACAT_v_lum <- param.PBPK$ACAT_v_lum * (weight / ref_weight)   # luminal volumes
 param.PBPK$ACAT_v_ent <- param.PBPK$ACAT_v_ent * (weight / ref_weight)   # enterocyte volumes
 
+# Check mass conservation
+bf_peripheral <- sum(param.PBPK$organ_bf[c("brain","heart","kidneys","bone","muscle",
+                                            "skin","fat","stomach","spleen","pancreas",
+                                            "gut","liver")])
+stopifnot(isTRUE(all.equal(bf_peripheral, param.PBPK$organ_bf["venous_blood"])))
+
 param.PBPK.rxode <- reorganizeParam.rxode(param.PBPK)
 comp.names       <- c(param.PBPK$comp_PBPK_names, param.PBPK$comp_ACAT_names)
 names.PBPK       <- param.PBPK$comp_PBPK_names
